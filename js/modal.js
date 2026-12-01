@@ -1094,42 +1094,21 @@ const characterCount =
 				
 				
 				
-      <div
-      class="toggle-head t-labels"
-      data-open="▽関連作品(${bookCount})"
-      data-close="▶︎関連作品(${bookCount})"
-      onclick="
-        togglesSection(
-        'series-new-books',
-        this
-      )
-    "
-  >▶︎関連作品(${bookCount})</div>
-      
-     <div id="series-new-books"
-       class="
-         toggle-content
-         series-edit-list
-       "></div>
-      
-      
-      <div
-      class="toggle-head t-labels"
-      data-open="▽関連人物(${characterCount})"
-      data-close="▶︎関連人物(${characterCount})"
-      onclick="
-        togglesSection(
-        'series-new-characters',
-        this
-      )
-    "
-  >▶︎関連人物(${characterCount})</div>
 
-     <div id="series-new-characters"
-       class="
-         toggle-content
-         series-edit-list
-       "></div>
+<div class="t-labels">
+  関連作品(${bookCount})
+</div>
+
+<div id="series-new-books"
+  class="series-edit-list"></div>
+
+<div class="t-labels">
+  関連人物(${characterCount})
+</div>
+
+<div id="series-new-characters"
+  class="series-edit-list"></div>
+
        </div>
 				
 			<div class="detail-modal-footer">
@@ -1257,17 +1236,21 @@ const characterCount =
          series-edit-list
        "></div>
       
-       <div
-      class="toggle-head t-labels"
-      data-open="▽関連人物(${characterCount})"
-      data-close="▶︎関連人物(${characterCount})"
-      onclick="
-        togglesSection(
-        'series-edit-characters',
-        this
-      )
-    "
-  >▶︎関連人物(${characterCount})</div>
+
+<div class="t-labels">
+  関連作品(${bookCount})
+</div>
+
+<div id="series-new-books"
+  class="series-edit-list"></div>
+
+<div class="t-labels">
+  関連人物(${characterCount})
+</div>
+
+<div id="series-new-characters"
+  class="series-edit-list"></div>
+
       
       
      <div id="series-edit-characters"
