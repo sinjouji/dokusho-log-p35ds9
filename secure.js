@@ -1,4 +1,3 @@
-
 //
 // 2027/01/01
 // SECURE.JS
@@ -13,22 +12,6 @@ window.authReadyPromise = (async function(){
     await window.firebaseReadyPromise;
 
     const auth = window.auth;
-
-    // Googleログインから戻ってきた場合の結果確認
-    try{
-
-      await window.getRedirectResult(auth);
-
-    }catch(e){
-
-      console.error(
-        "Googleログイン結果の取得に失敗しました",
-        e
-      );
-
-      window.authError = e;
-
-    }
 
     // 現在のログイン状態を取得
     const user = await new Promise((resolve, reject)=>{
@@ -104,11 +87,9 @@ window.authReadyPromise = (async function(){
 // Googleログイン
 //==============================
 
-window.loginWithGoogle = async function(){
+window.loginWithGoogle = function(){
 
-  await window.firebaseReadyPromise;
-
-  return window.signInWithRedirect(
+  return window.signInWithPopup(
     window.auth,
     window.googleProvider
   );
