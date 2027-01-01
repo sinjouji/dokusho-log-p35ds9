@@ -1,6 +1,7 @@
 /*==========
+2027/01/02
 ルートカラー：まとめて変えるぜ〜〜〜
-2026/06/22時点のカラー：COOLな青磁寄り
+COOLな青磁寄り
 ==========*/
 :root{ /*夕涼みベース*/
 /*Header*/
@@ -2009,6 +2010,103 @@
 
 
 
+
+/* ==========================================
+   北欧グリーン
+   深緑 × 生成り × テラコッタ
+   ========================================== */
+
+:root[data-theme="nordicgreen"]{
+  /* Header */
+  --color-header-bg:#20372d;
+  --color-header-text:#f8f1e3;
+  --color-header-watermark-rgb:239,230,207;
+  --opacity-header-watermark:.05;
+
+  /* Navigation */
+  --color-nav-bg:#49624f;
+
+  /* Main */
+  --color-main:#a96e55;
+  --color-main-dark:#87513f;
+
+  /* Background */
+  --color-bg:#293e33;
+  --color-card:#f5efdf;
+  --color-control-box:#e5ddc9;
+  --color-input-common:#fbf7ed;
+
+  /* Border */
+  --color-border:#b58a5c;
+  --color-border-sub:#c8bea6;
+
+  /* Text */
+  --color-text:#2d3b32;
+  --color-text-sub:#6c7569;
+  --color-text-contrast:#f8f2e5;
+
+  /* Buttons */
+  --color-btn-main:#bd765c;
+  --color-btn-text-s:var(--color-text);
+  --color-btn-danger:#f1d9cf;
+  --color-btn-text-d:#593b30;
+
+  /* Chips */
+  --color-chip:#d7dfca;
+  --color-chip-daily:#aab99b;
+  --color-chip-read-bg:#a96e55;
+  --color-chip-read-bg-rgb:169,110,85;
+  --color-chip-read-text:#fff8ed;
+
+  /* Bookmark */
+  --color-bookmark:#b58a5c;
+
+  /* Search */
+  --color-and:#e0e8d9;
+  --color-and-border:#82977d;
+  --color-or:#f2e5c8;
+  --color-or-border:#c3a36c;
+  --color-not:#f1dcd5;
+  --color-not-border:#c48670;
+  --color-search-btn:#82977d;
+
+  /* Stats */
+  --color-year-bar:#82977d;
+  --color-year-achieved:#c49b5b;
+
+  /* Calendar */
+  --color-calendar-date:#71836d;
+  --color-calendar-tag-dark:var(--color-calendar-dark-text);
+  --color-calendar-light-text:var(--color-text);
+  --color-calendar-dark-text:#fff8ed;
+
+  /* Heatmap */
+  --color-heat-0:#f5efdf;
+  --color-heat-1:#dce3d2;
+  --color-heat-2:#b9c8ad;
+  --color-heat-3:#82977d;
+  --color-heat-4:#bd765c;
+  --color-heat-5:#87513f;
+
+  /* Other */
+  --color-shadow:rgba(0,0,0,.16);
+  --color-opacity:.85;
+  --color-tag-include:#82977d;
+  --color-tag-exclude:#bd765c;
+}
+
+/* 背景だけに生成りの太い縦ストライプ */
+:root[data-theme="nordicgreen"] body{
+  background-color:var(--color-bg) !important;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(244,235,213,.15) 0 30px,
+      transparent 30px 60px
+    ) !important;
+  background-attachment:fixed !important;
+  color:var(--color-text-contrast) !important;
+}
 
 
 
