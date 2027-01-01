@@ -1,4 +1,4 @@
-//
+// 2027/01/01
 // ベース ＝ app.js 私用 ★共通化済
 //    メイン処理：render / save / 初期化
 //
@@ -434,9 +434,106 @@ if(isSyncMode()){
   
 }
 
+// ==============================
+// Googleログイン後にアプリを起動
+// ==============================
+
+// Googleログインボタン
+window.handleGoogleLogin = async function(){
+
+  const errorArea =
+    document.getElementById("login-error");
+
+  if(errorArea){
+    errorArea.textContent = "";
+  }
+
+  try{
+
+    // Googleログイン
+    await window.loginWithGoogle();
+
+    // ログイン成功後に再読み込み
+    // 認証状態を確認してアプリを起動する
+    window.location.reload();
+
+  }catch(e){
+
+    console.error("Googleログイン開始失敗", e);
+
+    if(errorArea){
+      errorArea.textContent =
+        "ログインできませんでした。\n" +
+        (e.message || "時間をおいて再度お試しください。");
+    }
+
+  }
+
+};
+
+
 // 初回ロード
-window.addEventListener("load", () => {
-  loadData();
+window.addEventListener("load", async () => {
+
+  const loading =
+    document.getElementById("loading");
+
+  const loginScreen =
+    document.getElementById("login-screen");
+
+  const errorArea =
+    document.getElementById("login-error");
+
+  try{
+
+    // Firebaseと認証状態の確認が終わるまで待つ
+    const user =
+      await window.authReadyPromise;
+
+    if(user){
+
+      // ログイン済みならアプリを表示
+      document.body.classList.remove("auth-locked");
+
+      if(loginScreen){
+        loginScreen.hidden = true;
+      }
+
+      await loadData();
+
+    }else{
+
+      // 未ログインならログイン画面を表示
+      if(loading){
+        loading.classList.add("hidden");
+      }
+
+      if(loginScreen){
+        loginScreen.hidden = false;
+      }
+
+    }
+
+  }catch(e){
+
+    console.error("アプリ起動時の認証確認失敗", e);
+
+    if(loading){
+      loading.classList.add("hidden");
+    }
+
+    if(loginScreen){
+      loginScreen.hidden = false;
+    }
+
+    if(errorArea){
+      errorArea.textContent =
+        "認証状態を確認できませんでした。\n" +
+        "ページを再読み込みして、もう一度お試しください。";
+    }
+
+  }
+
 });
 
 
