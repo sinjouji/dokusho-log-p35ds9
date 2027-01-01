@@ -2098,11 +2098,11 @@ COOLな青磁寄り
 /* 背景だけに生成りの太い縦ストライプ */
 :root[data-theme="nordicgreen"] body{
   background-color:var(--color-bg) !important;
-  background-image:
+    background-image:
     repeating-linear-gradient(
       to right,
-      rgba(244,235,213,.15) 0 30px,
-      transparent 30px 60px
+      transparent 0 60px,
+      rgba(244,235,213,.15) 60px 80px
     ) !important;
   background-attachment:fixed !important;
   color:var(--color-text-contrast) !important;
