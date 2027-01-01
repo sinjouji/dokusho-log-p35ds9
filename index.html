@@ -31,34 +31,100 @@
     display: none !important;
   }
 
+
+  /* ==============================
+     ログイン画面専用デザイン
+  ============================== */
+
   #login-screen {
+    --login-bg: #263B38;
+    --login-panel: #F2EBDD;
+    --login-accent: #B76E55;
+    --login-text: #263B38;
+    --login-muted: #5D6258;
+
     min-height: 100vh;
     box-sizing: border-box;
     padding: 32px 20px;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
     text-align: center;
     gap: 18px;
+
+    background: var(--login-bg);
+    color: #F3E9D7;
   }
 
   #login-screen[hidden] {
     display: none !important;
   }
 
+  #login-screen h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #F3E9D7;
+  }
+
+  #login-screen > p:not(#login-error) {
+    margin: 0;
+    color: #E7E0D2;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  #login-screen h1::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 2px;
+    margin: 18px auto 0;
+    background: var(--login-accent);
+  }
+
   #login-screen button {
-    padding: 13px 24px;
-    border: none;
+    width: min(100%, 320px);
+    padding: 14px 24px;
+
+    border: 1px solid #D8D2C5;
     border-radius: 10px;
+
+    background: #FFFFFF;
+    color: #333333;
+
     font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
+
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  #login-screen button:hover {
+    background: #EAE7DF;
+  }
+
+  #login-screen button:active {
+    transform: scale(0.98);
+  }
+
+  #login-screen button:focus-visible {
+    outline: 3px solid var(--login-accent);
+    outline-offset: 3px;
   }
 
   #login-error {
-    color: #c44;
+    color: #FFD1C5;
     white-space: pre-wrap;
+    font-size: 13px;
   }
+
 </style>
 
 </head>
