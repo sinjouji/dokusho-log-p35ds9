@@ -2095,6 +2095,7 @@ COOLな青磁寄り
   --color-tag-exclude:#bd765c;
 }
 
+/* 背景だけに生成り×テラコッタ */
 :root[data-theme="nordicgreen"] body {
   background-color: var(--color-bg) !important;
   background-image:
@@ -2109,5 +2110,8 @@ COOLな青磁寄り
   background-attachment: fixed !important;
   color: var(--color-text-contrast) !important;
 }
+
+
+
 
 
