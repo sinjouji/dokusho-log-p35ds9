@@ -1,5 +1,5 @@
 //==============================
-//
+// 2027/01/01
 // SETTINGS.JS watashi ★共通化済み
 //
 // 共通化する：JSONバックアップのデイリーログ、上書きインポート、差分追加
@@ -55,11 +55,13 @@ setActiveMenu("menu-settings");
 
 
   ${renderHomeSettingArea()}
-  
+
   ${renderInputSettingArea()}
 
   ${renderJsonImportArea()}
-  
+
+  ${renderAccountArea()}
+
   ${renderTextImportArea()}
   
   `;  
@@ -100,13 +102,6 @@ function renderHomeSettingArea(){
     ${settingSections.home
     ? `
     
-${
-  isSyncMode()
-    ? `
-      DIL0
-    `
-    : ""
-}
     
      <!--デイリーログ日付-->
     <div class="setting-row">
@@ -236,7 +231,7 @@ function renderInputSettingArea(){
     
     <!--誤削除防止：保護エリア-->
     <div class="setting-row">
-      <span>新規データの誤削除防止</span>
+      <span>新規データの保護</span>
       <button onclick="toggleDefaultProtect()">
         ${
           enableProtect
@@ -1136,6 +1131,123 @@ function renderJsonImportArea(){
 
 }
 
+
+//==============================
+// Googleアカウント設定
+//==============================
+function renderAccountArea(){
+
+  if(!isSyncMode()){
+    return "";
+  }
+
+  return `
+    <div class="setting-card">
+
+      <div class="setting-card-title">
+        Googleアカウント
+      </div>
+
+      <div class="setting-row">
+
+        <div class="setting-note">
+          ログアウトすると、この端末では
+          再ログインするまで同期版を利用できません。<br>
+          同期OFF中のローカルデータは保持されます。
+        </div>
+
+        <button
+          id="logout-button"
+          onclick="logoutSyncAccount()"
+        >
+          ログアウト
+        </button>
+
+      </div>
+
+    </div>
+  `;
+}
+
+
+//==============================
+// ログアウト処理
+//==============================
+async function logoutSyncAccount(){
+
+  const button =
+    document.getElementById("logout-button");
+
+  if(!button || button.disabled){
+    return;
+  }
+
+  if(!confirm(
+    "Googleアカウントからログアウトしますか？"
+  )){
+    return;
+  }
+
+    button.disabled = true;
+  button.textContent = "処理中…";
+
+  showSyncLock("ログアウトの準備をしています…");
+
+  try{
+
+    // 同期ONの場合だけ未同期データを送信
+    if(enableSync){
+
+            if(hasPendingSyncChanges()){
+
+        showSyncLock("Firestoreへ未同期データを保存しています…");
+
+        updateDataSyncStatus(null, "saving");
+
+        const data = {
+          books,
+          characters,
+          tagMaster,
+          seriesMaster,
+          dailyLogs
+        };
+
+        await syncToFirestore(data);
+
+      }
+
+      // 同期完了後に同期をOFF
+      await setSyncEnabled(false);
+
+    }
+
+    // Googleログアウト
+    showSyncLock("Googleアカウントからログアウトしています…");
+
+    await window.logoutFromGoogle();
+
+    // ログイン画面へ戻すため再読み込み
+    location.reload();
+
+  }catch(error){
+
+    console.error("ログアウト処理失敗", error);
+
+    hideSyncLock();
+
+    button.disabled = false;
+    button.textContent = "ログアウト";
+
+    showResultDialog({
+      title: "ログアウトできませんでした",
+      message:
+        "同期またはログアウトに失敗しました。<br>" +
+        "データを確認して、もう一度お試しください。"
+    });
+
+  }
+
+}
 
 
 
