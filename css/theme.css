@@ -2095,42 +2095,19 @@ COOLな青磁寄り
   --color-tag-exclude:#bd765c;
 }
 
-/* 背景だけに生成りの太い縦ストライプ */
-/*:root[data-theme="nordicgreen"] body{
-  background-color:var(--color-bg) !important;
-    background-image:
-    repeating-linear-gradient(
-      to right,
-      transparent 0 60px,
-      rgba(244,235,213,.15) 60px 80px
-    ) !important;
-  background-attachment:fixed !important;
-  color:var(--color-text-contrast) !important;
-}
-
-*/
 :root[data-theme="nordicgreen"] body {
   background-color: var(--color-bg) !important;
   background-image:
-    /* 1. リネン風の微細な横糸テクスチャ */
-    repeating-linear-gradient(
-      to bottom,
-      rgba(255, 250, 240, 0.03) 0 1px,
-      transparent 1px 3px
-    ),
-    /* 2. リズムのある北欧ストライプ（太・細・余白） */
     repeating-linear-gradient(
       to right,
-      transparent 0 48px,
-      rgba(245, 239, 223, 0.11) 48px 76px, /* 太めの生成り */
-      transparent 76px 84px,
-      rgba(245, 239, 223, 0.07) 84px 88px, /* 細いピンストライプ */
-      transparent 88px 120px
+      transparent 0 56px,
+      rgba(245, 239, 223, 0.12) 56px 88px, /* 生成りライン */
+      transparent 88px 94px,
+      rgba(169, 110, 85, 0.16) 94px 100px, /* テラコッタの細ライン */
+      transparent 100px 140px
     ) !important;
   background-attachment: fixed !important;
   color: var(--color-text-contrast) !important;
 }
-
-
 
 
