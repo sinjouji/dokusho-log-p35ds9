@@ -2099,16 +2099,16 @@ COOLな青磁寄り
 :root[data-theme="nordicgreen"] body {
   background-color: var(--color-bg) !important;
   background-image:
+    /* ここは現在採用している背景パターン */
     repeating-linear-gradient(
       to right,
       transparent 0 56px,
-      rgba(245, 239, 223, 0.12) 56px 88px, /* 生成りライン */
+      rgba(245, 239, 223, 0.12) 56px 88px,
       transparent 88px 94px,
-      rgba(169, 110, 85, 0.16) 94px 100px, /* テラコッタの細ライン */
+      rgba(169, 110, 85, 0.16) 94px 100px,
       transparent 100px 140px
     ) !important;
   background-attachment: fixed !important;
-  color: var(--color-text-contrast) !important;
 }
 
 
