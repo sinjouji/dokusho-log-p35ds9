@@ -1,4 +1,5 @@
 //==============================
+// 2027/01/02
 // UI ★共通化済み
 // 残す：scrollBottom()/第2弾テーマ/hidari-akeクラスの追加
 // sync：同期on・offボタン/toggleSyncSwitch()/updateSyncSwitch()
@@ -422,6 +423,12 @@ const syncButton =
       <option value="natsumatsuri">◼️夏祭り</option>
       <option value="marin">◻️海の家</option>
      </optgroup>
+     
+     
+     <optgroup label="第3弾テーマ">
+      <option value="nordicgreen">◼️北欧グリーン</option>
+     </optgroup>
+
 
   </select>
 
