@@ -1,79 +1,94 @@
-//
-// FIREBASE-CONFIG.JS
-// watasi
-// ほぼ変更しない API
 
-(async function(){
+// 2027/01/01
+// FIREBASE-CONFIG.JS
+// Firebase初期化
+// Firestore + Authentication
+//
+
+window.firebaseReady = false;
+
+window.firebaseReadyPromise = (async function(){
 
   console.log("🔥 firebase-config START");
 
-  const {
-    initializeApp
-  } = await import(
-    "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js"
-  );
+  try{
 
-  const {
-    getFirestore,
-    doc,
-    setDoc,
-    getDoc
-  } = await import(
-    "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js"
-  );
+    const {
+      initializeApp
+    } = await import(
+      "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js"
+    );
 
-  const firebaseConfig = {
+    const {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc
+    } = await import(
+      "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js"
+    );
+
+    // Authentication
+    const {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithRedirect,
+      getRedirectResult,
+      onAuthStateChanged,
+      signOut
+    } = await import(
+      "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js"
+    );
+
+    const firebaseConfig = {
       apiKey: "AIzaSyDvYzIGUPnflmLtQh0lGmtHprk6cetHeYE",
-  authDomain: "myreadinglog-e0cc4.firebaseapp.com",
-  projectId: "myreadinglog-e0cc4",
-  storageBucket: "myreadinglog-e0cc4.firebasestorage.app",
-  messagingSenderId: "1005754930934",
-  appId: "1:1005754930934:web:cb92ea93a66245243cfed7",
-  measurementId: "G-ES0WYH0VXY"
-  };
+      authDomain: "myreadinglog-e0cc4.firebaseapp.com",
+      projectId: "myreadinglog-e0cc4",
+      storageBucket: "myreadinglog-e0cc4.firebasestorage.app",
+      messagingSenderId: "1005754930934",
+      appId: "1:1005754930934:web:cb92ea93a66245243cfed7",
+      measurementId: "G-ES0WYH0VXY"
+    };
 
-  const app =
-    initializeApp(firebaseConfig);
+    // Firebase
+    const app = initializeApp(firebaseConfig);
 
-  const db =
-    getFirestore(app);
+    // Firestore
+    const db = getFirestore(app);
 
-  window.db = db;
-  window.doc = doc;
-  window.setDoc = setDoc;
-  window.getDoc = getDoc;
+    window.db = db;
+    window.doc = doc;
+    window.setDoc = setDoc;
+    window.getDoc = getDoc;
 
-  window.firebaseReady = true;
+    // Authentication
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
 
-  console.log(
-    "🔥 firebase-config END",
-    window.firebaseReady
-  );
+    window.auth = auth;
+    window.googleProvider = googleProvider;
+    window.signInWithRedirect = signInWithRedirect;
+    window.getRedirectResult = getRedirectResult;
+    window.onAuthStateChanged = onAuthStateChanged;
+    window.signOut = signOut;
+
+    window.firebaseReady = true;
+
+    console.log("🔥 firebase-config END");
+
+    return true;
+
+  }catch(e){
+
+    console.error(
+      "Firebase初期化失敗",
+      e
+    );
+
+    window.firebaseReady = false;
+
+    throw e;
+
+  }
 
 })();
-
-
-/*
-  apiKey: "AIzaSyDvYzIGUPnflmLtQh0lGmtHprk6cetHeYE",
-  authDomain: "myreadinglog-e0cc4.firebaseapp.com",
-  projectId: "myreadinglog-e0cc4",
-  storageBucket: "myreadinglog-e0cc4.firebasestorage.app",
-  messagingSenderId: "1005754930934",
-  appId: "1:1005754930934:web:cb92ea93a66245243cfed7",
-  measurementId: "G-ES0WYH0VXY"
-  
-  
-  
-  
-HTML側避け
-<script>
-console.log("HTML本体は実行されてる");
-</script>
-
-<script
-  type="module"
-  src="./firebase-config.js"
-></script>
-
-  
-  */
