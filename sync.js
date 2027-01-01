@@ -1,5 +1,5 @@
 //===============================
-//
+// 2027/01/01
 // 私用 SYNC.JS 共通化チェックOK
 //
 // 要確認：setSyncEnabled()の挙動、rebuildBookMap()の呼び出し挙動
@@ -10,6 +10,107 @@
 //===============================
 
 window.syncMode = "sync";
+
+
+//==============================
+// アプリ全体の操作ロック
+//==============================
+
+let syncLockTargets = [];
+
+function showSyncLock(message = "処理中です…"){
+
+  const overlay =
+    document.getElementById("sync-lock-overlay");
+
+  const messageArea =
+    document.getElementById("sync-lock-message");
+
+  if(!overlay){
+    console.error("操作ロック画面が見つかりません");
+    return;
+  }
+
+  // すでにロック中なら表示文だけ更新
+  if(!overlay.hidden){
+    if(messageArea){
+      messageArea.textContent = message;
+    }
+    return;
+  }
+
+  // オーバーレイ以外のbody直下の要素を操作不能にする
+  syncLockTargets = [];
+
+  Array.from(document.body.children).forEach(element => {
+
+    if(element === overlay){
+      return;
+    }
+
+    syncLockTargets.push({
+      element,
+      wasInert: element.inert
+    });
+
+    element.inert = true;
+
+  });
+
+  if(messageArea){
+    messageArea.textContent = message;
+  }
+
+  overlay.hidden = false;
+
+}
+
+
+function hideSyncLock(){
+
+  const overlay =
+    document.getElementById("sync-lock-overlay");
+
+  // 元の操作可能状態に戻す
+  syncLockTargets.forEach(item => {
+    item.element.inert = item.wasInert;
+  });
+
+  syncLockTargets = [];
+
+  if(overlay){
+    overlay.hidden = true;
+  }
+
+}
+
+//==============================
+// 認証状態の確認
+//==============================
+
+function isAuthenticated(){
+
+  const user = window.auth?.currentUser;
+
+  return !!(
+    user &&
+    window.currentUser &&
+    user.uid === window.currentUser.uid
+  );
+
+}
+
+
+// 認証が必要な処理用
+function requireAuthentication(){
+
+  if(!isAuthenticated()){
+    throw new Error(
+      "ログインしていないため、この操作は実行できません。"
+    );
+  }
+
+}
 
 
 //==============================
@@ -26,6 +127,11 @@ function isSyncEnabled(){
 
 
 async function setSyncEnabled(enabled){
+
+  // 同期をONにする場合はログイン必須
+  if(enabled){
+    requireAuthentication();
+  }
 
   // 切り替え前の状態を保存
   const wasEnabled = enableSync;
@@ -49,14 +155,7 @@ async function setSyncEnabled(enabled){
       dailyLogs
     };
 
-    // 5種類すべてを未同期扱いにする
-    pendingSync.books = true;
-    pendingSync.series = true;
-    pendingSync.characters = true;
-    pendingSync.tagMaster = true;
-    pendingSync.dailyLogs = true;
-
-    savePendingSync();
+    
 
     // 保存開始を表示
     updateDataSyncStatus(null, "saving");
@@ -201,6 +300,8 @@ function hasPendingSyncChanges(){
 //===============================
 async function syncToFirestore(data){
 
+  requireAuthentication();
+
   // =========================
   // books
   // =========================
@@ -324,6 +425,8 @@ console.log("Firestore dailyLogs 保存完了");
 // Firestoreからデータを読み込む
 //==============================
 async function loadDataFromFirestore({ saveLocal = true } = {}){
+
+  requireAuthentication();
 
   if(!window.firebaseReady){
 
@@ -465,6 +568,8 @@ function loadDataFromLocal(){
 
 async function saveData(){
 
+  requireAuthentication();
+
   const data = {
     books,
     characters,
@@ -535,6 +640,8 @@ async function getSyncData(saveLocal = true){
 //データ移行用
 //==========
 async function migrateFirestoreData(){
+
+  requireAuthentication();
 
   console.log("🚚 Firestoreデータ移行開始");
 
