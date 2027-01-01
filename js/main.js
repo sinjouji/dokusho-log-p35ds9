@@ -503,16 +503,19 @@ window.addEventListener("load", async () => {
 
     }else{
 
-      // 未ログインならログイン画面を表示
-      if(loading){
-        loading.classList.add("hidden");
-      }
+  // 未ログインなら同期を強制OFF
+  await setSyncEnabled(false);
 
-      if(loginScreen){
-        loginScreen.hidden = false;
-      }
+  // 未ログインならログイン画面を表示
+  if(loading){
+    loading.classList.add("hidden");
+  }
 
-    }
+  if(loginScreen){
+    loginScreen.hidden = false;
+  }
+
+}
 
   }catch(e){
 
