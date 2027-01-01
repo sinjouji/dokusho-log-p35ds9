@@ -29,16 +29,15 @@ window.firebaseReadyPromise = (async function(){
     );
 
     // Authentication
-    const {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithRedirect,
-      getRedirectResult,
-      onAuthStateChanged,
-      signOut
-    } = await import(
-      "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js"
-    );
+const {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged,
+  signOut
+} = await import(
+  "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js"
+);
 
     const firebaseConfig = {
       apiKey: "AIzaSyDvYzIGUPnflmLtQh0lGmtHprk6cetHeYE",
@@ -67,8 +66,7 @@ window.firebaseReadyPromise = (async function(){
 
     window.auth = auth;
     window.googleProvider = googleProvider;
-    window.signInWithRedirect = signInWithRedirect;
-    window.getRedirectResult = getRedirectResult;
+    window.signInWithPopup = signInWithPopup;
     window.onAuthStateChanged = onAuthStateChanged;
     window.signOut = signOut;
 
