@@ -1,4 +1,4 @@
-// 2027/01/01
+// 2027/01/02
 // ベース ＝ app.js 私用 ★共通化済
 //    メイン処理：render / save / 初期化
 //
@@ -287,7 +287,6 @@ function go(page){
 // ==============================
 // データ読み込み・初期化
 // ==============================
-let themeLoaded = false;
 
 function applyLoadedData(data){
   books = data.books || [];
@@ -310,11 +309,6 @@ function applyLoadedData(data){
 }
 
 async function loadData(){
-
-  if(!themeLoaded){
-    loadTheme();
-    themeLoaded = true;
-  }
 
   // =========================
   // ① まずローカルデータを表示
