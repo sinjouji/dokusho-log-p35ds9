@@ -1,5 +1,5 @@
 /*
-
+2027/01/02
 HOME.CSS watasi
 
 */
@@ -94,7 +94,7 @@ main{
 
 .daily-log-chip.active{
   background:var(--color-chip-read-bg);
-  color:var(color-chip-read-text);
+  color:var(--color-chip-read-text);
   font-weight:bold;
 }
 
