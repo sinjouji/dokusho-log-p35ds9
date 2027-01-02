@@ -40,6 +40,7 @@ COOLな青磁寄り
 
 /*Chips*/
   --color-chip:#9ad7e0;
+  --color-tag-default:#6aa7b8;
   --color-chip-daily:#9ad7e0;
   --color-chip-read-bg:#f0907d;
   --color-chip-read-bg-rgb:240,144,125;
@@ -325,6 +326,7 @@ COOLな青磁寄り
   --color-btn-text-d:#6b5048;
 
   --color-chip:#9ad7e0;
+  --color-tag-default:#6aa7b8;
   --color-chip-daily:#9ad7e0;
   --color-chip-read-bg:#f0907d;
   --color-chip-read-bg-rgb:240,144,125;
