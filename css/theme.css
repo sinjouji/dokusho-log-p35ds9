@@ -2018,13 +2018,13 @@ COOLな青磁寄り
 
 :root[data-theme="nordicgreen"]{
   /* Header */
-  --color-header-bg:#20372d;
-  --color-header-text:#f8f1e3;
+  --color-header-bg:#f5efdf;
+  --color-header-text:#2d3b32;
   --color-header-watermark-rgb:239,230,207;
   --opacity-header-watermark:.05;
 
   /* Navigation */
-  --color-nav-bg:#49624f;
+  --color-nav-bg:#e5ddc9;
 
   /* Main */
   --color-main:#a96e55;
@@ -2043,7 +2043,7 @@ COOLな青磁寄り
   /* Text */
   --color-text:#2d3b32;
   --color-text-sub:#6c7569;
-  --color-text-contrast:#f8f2e5;
+  --color-text-contrast:#f5f8ef;
 
   /* Buttons */
   --color-btn-main:#bd765c;
@@ -2093,6 +2093,19 @@ COOLな青磁寄り
   --color-opacity:.85;
   --color-tag-include:#82977d;
   --color-tag-exclude:#bd765c;
+}
+
+/* 北欧グリーン：ナビメニュー */
+:root[data-theme="nordicgreen"] .more-menu button {
+  color: var(--color-text);
+}
+
+:root[data-theme="nordicgreen"] .more-menu button:hover {
+  background: var(--color-control-box);
+}
+
+:root[data-theme="nordicgreen"] .more-menu button.active {
+  color: var(--color-text-contrast);
 }
 
 /* 背景だけに生成り×テラコッタ */
