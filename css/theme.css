@@ -117,6 +117,7 @@ COOLな青磁寄り
 --color-btn-text-d:var(--color-text);
 
 --color-chip:#f4e2e2;
+--color-tag-default:#b98585;
 --color-chip-daily:#d8a8b8;
 --color-chip-read-bg:#b88f8f;
 --color-chip-read-bg-rgb:184, 143, 143;
@@ -500,6 +501,7 @@ COOLな青磁寄り
   --color-btn-text-d:#c65b4b; /* スイカ赤 */
 
   --color-chip:#f8f3e8;
+  --color-tag-default:#78b7c5;
   --color-chip-daily:#57a9c8;
   --color-chip-read-bg:#78b7c5;
   --color-chip-read-bg-rgb:120, 183, 197;
@@ -650,6 +652,7 @@ COOLな青磁寄り
   --color-btn-text-d:var(--color-text);
 
   --color-chip:#3d3245;
+  --color-tag-default:#d86c3d;
   --color-chip-daily:#3d3245;
   --color-chip-read-bg:#d86c3d;
   --color-chip-read-bg-rgb:216, 108, 61;
@@ -882,8 +885,9 @@ COOLな青磁寄り
   --color-btn-text-d:#7a3f26;
 
   --color-chip:#f2b25f;
+  --color-tag-default:#d97a3c;
   --color-chip-daily:#f2b25f;
-    --color-chip-read-bg:#d76a55;
+  --color-chip-read-bg:#d76a55;
   --color-chip-read-bg-rgb:215,106,85;
   --color-chip-read-text:#fffaf2;
 
@@ -1031,6 +1035,7 @@ COOLな青磁寄り
   --color-btn-text-d:#8a6558;
 
   --color-chip:#dce9f2;
+  --color-tag-default:#6b9e82;
   --color-chip-daily:#6fb98d;
   --color-chip-read-bg:#d9b97a;
   --color-chip-read-bg-rgb:217,185,122;
@@ -1145,6 +1150,7 @@ COOLな青磁寄り
 --color-btn-text-d:#fff8ef;
 
 --color-chip:#8c5a42;
+--color-tag-default:#a66b52;
 --color-chip-daily:#8c5a42;
 --color-chip-read-bg:#b86b4d;
 --color-chip-read-bg-rgb:184, 107, 77;
@@ -1237,6 +1243,7 @@ COOLな青磁寄り
   --color-btn-text-d:#e4d7d7;
 
   --color-chip:#6f886b;
+  --color-tag-default:#8da58a;
   --color-chip-daily:#6f886b;
   --color-chip-read-bg:#7f9b78;
   --color-chip-read-bg-rgb:127,155,120;
@@ -1371,6 +1378,7 @@ COOLな青磁寄り
   --color-btn-text-d:#e8d7df;
 
   --color-chip:#a88432;
+  --color-tag-default:#b99a55;
   --color-chip-daily:#a88432;
   --color-chip-read-bg:#7a2f4a;
   --color-chip-read-bg-rgb:122,47,74;
@@ -1512,6 +1520,7 @@ COOLな青磁寄り
   --color-btn-text-d:#fff4ee;
 
   --color-chip:#d9b55a;
+  --color-tag-default:#8a7138;
   --color-chip-daily:#d9b55a;
   --color-chip-read-bg:#5a7ab3;
   --color-chip-read-bg-rgb:90,122,179;
@@ -1696,6 +1705,7 @@ COOLな青磁寄り
 
   /* Chips */
   --color-chip:#c89b5d;        /* 真鍮金 */
+  --color-tag-default:#a66b78;
   --color-chip-daily:#c89b5d;
 
   /* Bookmark */
@@ -1810,6 +1820,7 @@ COOLな青磁寄り
 
   /* Chips */
   --color-chip:#b89a52;
+  --color-tag-default:#8b7650;
   --color-chip-daily:#b89a52;
 
   /* Bookmark */
@@ -1943,6 +1954,7 @@ COOLな青磁寄り
 
   /* Chips */
   --color-chip:#d8c4d8;        /* 薄藤 */
+  --color-tag-default:#a77b9d;
   --color-chip-daily:#d8c4d8;
 
   /* Bookmark */
@@ -2055,6 +2067,7 @@ COOLな青磁寄り
 
   /* Chips */
   --color-chip:#d7dfca;
+  --color-tag-default:#a58a65;
   --color-chip-daily:#aab99b;
   --color-chip-read-bg:#a96e55;
   --color-chip-read-bg-rgb:169,110,85;
