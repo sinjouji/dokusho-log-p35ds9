@@ -68,18 +68,9 @@ setActiveMenu("menu-settings");
 
 
 
-const themeSelect =
-  document.getElementById(
-    "theme-select"
-  );
-
+const themeSelect = document.getElementById("theme-select");
 if(themeSelect){
-
-  themeSelect.value =
-    localStorage.getItem(
-      "selectedTheme"
-    ) || "yuusuzumi";
-
+  themeSelect.value = getSelectedTheme();
 }
 }
 

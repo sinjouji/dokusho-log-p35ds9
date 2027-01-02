@@ -341,119 +341,101 @@ function getTagColor(tagId){
 //==============================
 // テーマセレクター
 //==============================
+
 function injectThemeSwitcher(){
-  const wrapper=document.createElement("div");
-  wrapper.className="theme-switcher";
+  const wrapper = document.createElement("div");
+  wrapper.className = "theme-switcher";
 
-// 同期スイッチ描画
-const syncButton =
-  isSyncMode()
-    ? `
-      <button
-  id="sync-toggle"
-  class="hidari-ake sync-toggle ${
-    isSyncEnabled()
-      ? "sync-on"
-      : "sync-off"
-  }"
-  onclick="toggleSyncSwitch()"
->
-  ${
-    isSyncEnabled()
-      ? "☁️ 同期ON"
-      : "☁️ 同期OFF"
-  }
-</button>
-    `
-    : "";
+  // 同期スイッチ描画
+  const syncButton =
+    isSyncMode()
+      ? `
+        <button
+          id="sync-toggle"
+          class="hidari-ake sync-toggle ${
+            isSyncEnabled()
+              ? "sync-on"
+              : "sync-off"
+          }"
+          onclick="toggleSyncSwitch()"
+        >
+          ${
+            isSyncEnabled()
+              ? "☁️ 同期ON"
+              : "☁️ 同期OFF"
+          }
+        </button>
+      `
+      : "";
 
-    wrapper.innerHTML=`
+  // テーマ一覧から選択肢を自動生成
+  const lightThemeOptions = THEME_LIST
+    .filter(theme => theme.type === "light")
+    .map(theme =>
+      `<option value="${theme.id}">${theme.name}</option>`
+    )
+    .join("");
 
-  ${isSyncMode() ? `
-    
-<div
-  id="data-sync-status"
-  class="data-sync-status left-yose"
-  data-status="local"
-  role="status"
-  aria-live="polite"
->
-  <svg
-    class="data-sync-status-bg"
-    viewBox="0 0 300 44"
-    preserveAspectRatio="none"
-    aria-hidden="true"
-  >
-    <path d="M 2 22 C 16 5, 27 2, 48 2 L 252 2 C 273 2, 284 5, 298 22 C 284 39, 273 42, 252 42 L 48 42 C 27 42, 16 39, 2 22 Z"/>
-  </svg>
-  <span class="data-sync-status-text">
-    ☁️ データ状態を確認中…
-  </span>
-</div>
+  const darkThemeOptions = THEME_LIST
+    .filter(theme => theme.type === "dark")
+    .map(theme =>
+      `<option value="${theme.id}">${theme.name}</option>`
+    )
+    .join("");
 
-  ` : ""}
+  wrapper.innerHTML = `
+    ${isSyncMode() ? `
+      <div
+        id="data-sync-status"
+        class="data-sync-status left-yose"
+        data-status="local"
+        role="status"
+        aria-live="polite"
+      >
+        <svg
+          class="data-sync-status-bg"
+          viewBox="0 0 300 44"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M 2 22 C 16 5, 27 2, 48 2 L 252 2 C 273 2, 284 5, 298 22 C 284 39, 273 42, 252 42 L 48 42 C 27 42, 16 39, 2 22 Z"/>
+        </svg>
+        <span class="data-sync-status-text">
+          ☁️ データ状態を確認中…
+        </span>
+      </div>
+    ` : ""}
 
+    ${syncButton}
 
-  ${syncButton}
+    <select
+      id="theme-select"
+      class="select-chip hidari-ake"
+      onchange="applyTheme(this.value)"
+    >
+      <option value="" disabled>テーマを選択</option>
 
+      <optgroup label="明るいテーマ">
+        ${lightThemeOptions}
+      </optgroup>
 
-       <select
-    id="theme-select"
-    class="select-chip hidari-ake"
-    onchange="
-      applyTheme(this.value)
-    "
-  >
-    <option value="" disabled selected>◼️テーマを選択</option>
-     <optgroup label="第1弾テーマ">
-      <option value="harunoniwa">◻️春の庭</option>
-      <option value="yuusuzumi">◻️夕涼み</option>
-      <option value="yuuyakekomichi">◻️夕焼け小径</option>
-      <option value="ekisha">◼️駅舎</option>
-      <option value="tsukikage">◼️月影</option>
-      <option value="taishomodern">◻️大正モダン</option>
-     </optgroup>
-     
-     <optgroup label="第2弾テーマ">
-      <option value="bungakushoujo">◻️文学少女</option>
-      <option value="bunmeikaika">◻️文明開化</option>
-      <option value="meijishosai">◻️明治書斎</option>
-      <option value="asatsuyu">◻️朝露</option>
-      <option value="yoiyami">◼️宵闇</option>
-      <option value="natsumatsuri">◼️夏祭り</option>
-      <option value="marin">◻️海の家</option>
-     </optgroup>
-     
-     
-     <optgroup label="第3弾テーマ">
-      <option value="nordicgreen">◼️北欧グリーン</option>
-     </optgroup>
-
-
-  </select>
-
+      <optgroup label="暗いテーマ">
+        ${darkThemeOptions}
+      </optgroup>
+    </select>
   `;
 
-  const app=document.querySelector(".app-container") || document.body;
-app.prepend(wrapper);
+  const app = document.querySelector(".app-container") || document.body;
+  app.prepend(wrapper);
 
-const savedTheme =
-  localStorage.getItem(
-    "selectedTheme"
-  ) || "yuusuzumi";
-
-const select =
-  wrapper.querySelector(
-    "#theme-select"
-  );
-
-select.value = savedTheme;
-
+  const select = wrapper.querySelector("#theme-select");
+  select.value = getSelectedTheme();
 }
 
-document.addEventListener("DOMContentLoaded",()=>{
+document.addEventListener("DOMContentLoaded", () => {
   injectThemeSwitcher();
 });
+
 
 
 //=====
